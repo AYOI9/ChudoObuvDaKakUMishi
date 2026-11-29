@@ -33,6 +33,7 @@ namespace ChudoObuvStore.ViewModels
             OpenDraftOrderCommand = new RelayCommand(ExecuteOpenDraftOrder);
             CancelDraftOrderCommand = new RelayCommand(ExecuteCancelDraftOrder);
             CancelManagerOrderCommand = new RelayCommand(ExecuteCancelManagerOrder);
+            ResetFiltersCommand = new RelayCommand(ExecuteResetFilters);
 
             LoadInitialData();
         }
@@ -53,6 +54,7 @@ namespace ChudoObuvStore.ViewModels
         public RelayCommand OpenDraftOrderCommand { get; }
         public RelayCommand CancelDraftOrderCommand { get; }
         public RelayCommand CancelManagerOrderCommand { get; }
+        public RelayCommand ResetFiltersCommand { get; }
 
         public bool IsAuthenticated
         {
@@ -298,6 +300,17 @@ namespace ChudoObuvStore.ViewModels
 
             shellViewModel.ClearDraft();
             shellViewModel.NavigateToOrders();
+        }
+
+        private void ExecuteResetFilters()
+        {
+            searchText = string.Empty;
+            selectedCategory = Categories.FirstOrDefault();
+            selectedSortOption = "По умолчанию";
+            OnPropertyChanged(nameof(SearchText));
+            OnPropertyChanged(nameof(SelectedCategory));
+            OnPropertyChanged(nameof(SelectedSortOption));
+            ApplyFiltersAndSorting();
         }
     }
 }

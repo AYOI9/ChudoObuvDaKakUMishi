@@ -4,59 +4,90 @@
              FontFamily="Calibri"
              Background="#FFFFFF">
     <Grid>
-        <Border Background="#D2F6E7"
-                BorderBrush="#70B2AF"
+        <Border BorderBrush="#70B2AF"
                 BorderThickness="2"
-                CornerRadius="10"
-                Padding="32"
-                Width="440"
+                CornerRadius="4"
+                Width="720"
+                Height="340"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center">
-            <StackPanel>
-                <Image Source="pack://application:,,,/Media/Чудо Обувь.png"
-                       Height="72"
-                       Stretch="Uniform"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,14" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1.25*" />
+                </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Вход в систему «Чудо Обувь»"
-                           FontSize="22"
-                           FontWeight="Bold"
-                           HorizontalAlignment="Center"
-                           Foreground="#1B3B39"
-                           Margin="0,0,0,8" />
+                <!-- Левая фирменная панель -->
+                <Border Grid.Column="0"
+                        Background="#D2F6E7"
+                        BorderBrush="#70B2AF"
+                        BorderThickness="0,0,1.5,0"
+                        Padding="24">
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+                        <Image Source="pack://application:,,,/Media/Чудо Обувь.png"
+                               Height="96"
+                               Stretch="Uniform"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               Margin="0,0,0,16" />
 
-                <TextBlock Text="Введите логин из справочника пользователей (пароль не требуется)."
-                           FontSize="14"
-                           Foreground="#365E5B"
-                           TextWrapping="Wrap"
-                           TextAlignment="Center"
-                           Margin="0,0,0,18" />
+                        <TextBlock Text="Чудо Обувь"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#1B3B39"
+                                   HorizontalAlignment="Center" />
 
-                <TextBlock Text="Логин пользователя:"
-                           FontSize="14"
-                           FontWeight="Bold"
-                           Margin="0,0,0,6" />
+                        <TextBlock Text="Система заказа обуви торгового зала"
+                                   FontSize="14"
+                                   Foreground="#365E5B"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
 
-                <TextBox x:Name="LoginTextBox"
-                         Text="{Binding LoginInput, UpdateSourceTrigger=PropertyChanged}"
-                         Height="38"
-                         Margin="0,0,0,16"
-                         PreviewTextInput="LoginTextBox_PreviewTextInput"
-                         PreviewKeyDown="LoginTextBox_PreviewKeyDown" />
+                <!-- Правая панель ввода логина -->
+                <StackPanel Grid.Column="1"
+                            Background="#FFFFFF"
+                            VerticalAlignment="Center"
+                            Margin="32">
+                    <TextBlock Text="Авторизация"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#1B3B39"
+                               Margin="0,0,0,6" />
 
-                <Button Content="Войти"
-                        Style="{StaticResource AccentButtonStyle}"
-                        Command="{Binding SignInCommand}"
-                        Height="40"
-                        IsDefault="True"
-                        Margin="0,0,0,10" />
+                    <TextBlock Text="Вход выполняется только по логину из справочника (пароль не требуется)."
+                               FontSize="13"
+                               Foreground="#486664"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,18" />
 
-                <Button Content="Продолжить как гость"
-                        Style="{StaticResource SecondaryButtonStyle}"
-                        Command="{Binding ContinueAsGuestCommand}"
-                        Height="38" />
-            </StackPanel>
+                    <TextBlock Text="Логин:"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Margin="0,0,0,6" />
+
+                    <TextBox x:Name="LoginTextBox"
+                             Text="{Binding LoginInput, UpdateSourceTrigger=PropertyChanged}"
+                             Height="38"
+                             Margin="0,0,0,16"
+                             PreviewTextInput="LoginTextBox_PreviewTextInput"
+                             PreviewKeyDown="LoginTextBox_PreviewKeyDown" />
+
+                    <Button Content="Войти"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Command="{Binding SignInCommand}"
+                            Height="40"
+                            IsDefault="True"
+                            Margin="0,0,0,10" />
+
+                    <Button Content="Продолжить как гость"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ContinueAsGuestCommand}"
+                            Height="36" />
+                </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </UserControl>

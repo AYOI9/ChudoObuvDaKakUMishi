@@ -5,99 +5,163 @@
         Icon="pack://application:,,,/Media/Чудо Обувь.ico"
         FontFamily="Calibri"
         Background="#FFFFFF"
-        Width="1220"
-        Height="780"
-        MinWidth="960"
-        MinHeight="640"
+        Width="1260"
+        Height="800"
+        MinWidth="980"
+        MinHeight="660"
         WindowStartupLocation="CenterScreen">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="0"
+        <!-- Левая боковая панель навигации с логотипом (#D2F6E7 + #70B2AF) -->
+        <Border Grid.Column="0"
                 Background="#D2F6E7"
                 BorderBrush="#70B2AF"
-                BorderThickness="0,0,0,2"
-                Padding="18,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                BorderThickness="0,0,2,0"
+                Padding="16,18">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Top">
+                    <Image Source="pack://application:,,,/Media/Чудо Обувь.png"
+                           Height="66"
+                           Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10" />
 
-                <StackPanel Grid.Column="0"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center">
+                    <TextBlock Text="Чудо Обувь"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#1B3B39"
+                               HorizontalAlignment="Center" />
+
+                    <TextBlock Text="Торговый зал"
+                               FontSize="13"
+                               Foreground="#3B5E5B"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,16" />
+
+                    <Separator Background="#70B2AF"
+                               Margin="0,0,0,16" />
+
                     <Button Content="← Назад"
                             Style="{StaticResource SecondaryButtonStyle}"
                             Command="{Binding GoBackCommand}"
                             Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVisibilityConverter}}"
-                            Margin="0,0,14,0" />
+                            Margin="0,0,0,10" />
 
-                    <Image Source="pack://application:,,,/Media/Чудо Обувь.png"
-                           Height="46"
-                           Stretch="Uniform"
-                           Margin="0,0,14,0" />
+                    <Button Content="Каталог товаров"
+                            Style="{StaticResource SidebarNavButtonStyle}"
+                            Command="{Binding OpenCatalogCommand}"
+                            Margin="0,0,0,8" />
 
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Чудо Обувь"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Foreground="#1B3B39" />
-                        <TextBlock Text="{Binding PageSubtitle}"
-                                   FontSize="13"
-                                   Foreground="#365E5B" />
-                    </StackPanel>
-                </StackPanel>
+                    <Button Content="Заказы"
+                            Style="{StaticResource SidebarNavButtonStyle}"
+                            Command="{Binding OpenOrdersCommand}"
+                            Visibility="{Binding CanManageOrders, Converter={StaticResource BoolToVisibilityConverter}}"
+                            Margin="0,0,0,8" />
 
-                <StackPanel Grid.Column="2"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center">
                     <Button Content="{Binding DraftButtonText}"
                             Style="{StaticResource AccentButtonStyle}"
                             Command="{Binding OpenDraftOrderCommand}"
                             Visibility="{Binding HasDraftItems, Converter={StaticResource BoolToVisibilityConverter}}"
-                            Margin="0,0,10,0" />
+                            Margin="0,4,0,8" />
+                </StackPanel>
 
-                    <Button Content="Заказы"
-                            Style="{StaticResource AccentButtonStyle}"
-                            Command="{Binding OpenOrdersCommand}"
-                            Visibility="{Binding CanManageOrders, Converter={StaticResource BoolToVisibilityConverter}}"
-                            Margin="0,0,14,0" />
-
-                    <StackPanel VerticalAlignment="Center"
-                                Margin="0,0,14,0"
-                                HorizontalAlignment="Right">
-                        <TextBlock Text="{Binding UserFullName}"
-                                   FontSize="15"
-                                   FontWeight="Bold"
-                                   HorizontalAlignment="Right"
-                                   Foreground="#1B3B39" />
-                        <TextBlock Text="{Binding UserRoleName}"
-                                   FontSize="12"
-                                   HorizontalAlignment="Right"
-                                   Foreground="#365E5B" />
-                    </StackPanel>
+                <!-- Нижняя часть сайдбара: вход/выход и шпаргалка по индикации -->
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="#FFFFFF"
+                            BorderBrush="#70B2AF"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="10,8"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <Border Width="12"
+                                        Height="12"
+                                        Background="#FF8080"
+                                        BorderBrush="#B94B4B"
+                                        BorderThickness="1"
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center" />
+                                <TextBlock Text="Остаток ≤ 3 пар"
+                                           FontSize="12"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Text="«много» > 5 пар • «мало» ≤ 5 пар"
+                                       FontSize="11"
+                                       Foreground="#486664"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
 
                     <Button Content="Войти"
                             Style="{StaticResource AccentButtonStyle}"
                             Command="{Binding OpenLoginCommand}"
                             Visibility="{Binding ShowLoginButton, Converter={StaticResource BoolToVisibilityConverter}}"
-                            MinWidth="95" />
+                            Height="38" />
 
                     <Button Content="Выйти"
-                            Style="{StaticResource AccentButtonStyle}"
+                            Style="{StaticResource SecondaryButtonStyle}"
                             Command="{Binding LogoutCommand}"
                             Visibility="{Binding ShowLogoutButton, Converter={StaticResource BoolToVisibilityConverter}}"
-                            MinWidth="95" />
+                            Height="38" />
                 </StackPanel>
-            </Grid>
+            </DockPanel>
         </Border>
 
-        <ContentControl Grid.Row="1"
-                        Content="{Binding CurrentViewModel}" />
+        <!-- Правая рабочая область: верхняя полоса с заголовком и ФИО справа вверху + контент -->
+        <Grid Grid.Column="1" Background="#FFFFFF">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Background="#FFFFFF"
+                    BorderBrush="#70B2AF"
+                    BorderThickness="0,0,0,1.5"
+                    Padding="22,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding PageSubtitle}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#1B3B39"
+                               VerticalAlignment="Center" />
+
+                    <!-- Правый верхний угол: ФИО вошедшего пользователя и его роль -->
+                    <Border Grid.Column="1"
+                            Background="#D2F6E7"
+                            BorderBrush="#70B2AF"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="14,6">
+                        <StackPanel HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding UserFullName}"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Right"
+                                       Foreground="#1B3B39" />
+                            <TextBlock Text="{Binding UserRoleName}"
+                                       FontSize="12"
+                                       HorizontalAlignment="Right"
+                                       Foreground="#365E5B" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <ContentControl Grid.Row="1"
+                            Content="{Binding CurrentViewModel}" />
+        </Grid>
     </Grid>
 </Window>

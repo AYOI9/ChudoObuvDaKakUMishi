@@ -20,6 +20,7 @@ namespace ChudoObuvStore.ViewModels
             DraftPositions.CollectionChanged += (_, _) => NotifyDraftStateChanged();
 
             GoBackCommand = new RelayCommand(ExecuteGoBack, CanExecuteGoBack);
+            OpenCatalogCommand = new RelayCommand(ExecuteOpenCatalog);
             OpenLoginCommand = new RelayCommand(ExecuteOpenLogin);
             LogoutCommand = new RelayCommand(ExecuteLogout);
             OpenOrdersCommand = new RelayCommand(ExecuteOpenOrders);
@@ -31,6 +32,7 @@ namespace ChudoObuvStore.ViewModels
         public ObservableCollection<OrderDraftPosition> DraftPositions { get; }
 
         public RelayCommand GoBackCommand { get; }
+        public RelayCommand OpenCatalogCommand { get; }
         public RelayCommand OpenLoginCommand { get; }
         public RelayCommand LogoutCommand { get; }
         public RelayCommand OpenOrdersCommand { get; }
@@ -313,6 +315,16 @@ namespace ChudoObuvStore.ViewModels
             }
 
             CurrentViewModel = previousVm;
+        }
+
+        private void ExecuteOpenCatalog()
+        {
+            if (CurrentViewModel is CatalogViewModel)
+            {
+                return;
+            }
+
+            NavigateToCatalog(clearHistory: false);
         }
 
         private void ExecuteOpenLogin()
