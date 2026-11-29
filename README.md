@@ -44,20 +44,6 @@
 - **Менеджер**: просмотр списка всех заказов (дата, ФИО клиента, сумма), просмотр состава заказа (модель и производитель, размер, количество, цена за единицу, итог), создание новых заказов через каталог с поиском по наименованию и удаление заказов с возвратом остатков на склад.
 - **Администратор**: все возможности Менеджера, а также редактирование даты заказа и удаление отдельных товарных позиций из оформленного заказа с возвратом остатка и пересчётом итоговой суммы.
 
-## Запуск проекта и подключение DBeaver
-
-1. Создайте базу данных `chudo_obuv` в PostgreSQL (или через `psql`) и выполните скрипт `Database/ChudoObuv_SchemaAndData.sql`:
-   ```powershell
-   psql -U postgres -h localhost -p 5432 -c "CREATE DATABASE chudo_obuv;"
-   psql -U postgres -h localhost -p 5432 -d chudo_obuv -f "Database/ChudoObuv_SchemaAndData.sql"
-   ```
-2. Параметры подключения по умолчанию в `appsettings.json` и для **DBeaver** (тип соединения — **PostgreSQL**):
-   - **Host:** `localhost`
-   - **Port:** `5432`
-   - **Database:** `chudo_obuv`
-   - **Username:** `postgres`
-   - **Password:** `postgres`
-3. Запустите `ReleaseApp\ChudoObuvStore.exe` или откройте `ChudoObuv.sln` в Visual Studio.
 
 ## Логины для проверки
 
