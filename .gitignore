@@ -1,0 +1,7 @@
+# Visual Studio / .NET build outputs
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache

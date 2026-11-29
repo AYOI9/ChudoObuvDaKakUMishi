@@ -1,0 +1,62 @@
+<UserControl x:Class="ChudoObuvStore.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Calibri"
+             Background="#FFFFFF">
+    <Grid>
+        <Border Background="#D2F6E7"
+                BorderBrush="#70B2AF"
+                BorderThickness="2"
+                CornerRadius="10"
+                Padding="32"
+                Width="440"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <StackPanel>
+                <Image Source="pack://application:,,,/Media/Чудо Обувь.png"
+                       Height="72"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,14" />
+
+                <TextBlock Text="Вход в систему «Чудо Обувь»"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="#1B3B39"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Введите логин из справочника пользователей (пароль не требуется)."
+                           FontSize="14"
+                           Foreground="#365E5B"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="0,0,0,18" />
+
+                <TextBlock Text="Логин пользователя:"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           Margin="0,0,0,6" />
+
+                <TextBox x:Name="LoginTextBox"
+                         Text="{Binding LoginInput, UpdateSourceTrigger=PropertyChanged}"
+                         Height="38"
+                         Margin="0,0,0,16"
+                         PreviewTextInput="LoginTextBox_PreviewTextInput"
+                         PreviewKeyDown="LoginTextBox_PreviewKeyDown" />
+
+                <Button Content="Войти"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Command="{Binding SignInCommand}"
+                        Height="40"
+                        IsDefault="True"
+                        Margin="0,0,0,10" />
+
+                <Button Content="Продолжить как гость"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding ContinueAsGuestCommand}"
+                        Height="38" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

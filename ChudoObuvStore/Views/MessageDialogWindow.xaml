@@ -1,0 +1,71 @@
+<Window x:Class="ChudoObuvStore.Views.MessageDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — Сообщение"
+        Icon="pack://application:,,,/Media/Чудо Обувь.ico"
+        FontFamily="Calibri"
+        Background="#FFFFFF"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        MinWidth="420"
+        MaxWidth="560">
+    <Border BorderBrush="#70B2AF"
+            BorderThickness="2"
+            Background="#FFFFFF">
+        <StackPanel>
+            <Border Background="#D2F6E7"
+                    Padding="18,12"
+                    BorderBrush="#70B2AF"
+                    BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal">
+                    <Border x:Name="IconBadgeBorder"
+                            Width="28"
+                            Height="28"
+                            CornerRadius="14"
+                            Background="#70B2AF"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="IconSymbolText"
+                                   Text="i"
+                                   Foreground="#FFFFFF"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="HeaderTitleText"
+                               Text="Сообщение"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Foreground="#1E3534"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="MessageBodyText"
+                       Margin="20,18,20,18"
+                       FontSize="15"
+                       Foreground="#1E2D2C"
+                       TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="20,0,20,18">
+                <Button x:Name="CancelActionButton"
+                        Content="Отмена"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        MinWidth="105"
+                        Margin="0,0,10,0"
+                        Visibility="Collapsed"
+                        Click="CancelActionButton_Click" />
+                <Button x:Name="PrimaryActionButton"
+                        Content="ОК"
+                        Style="{StaticResource AccentButtonStyle}"
+                        MinWidth="105"
+                        IsDefault="True"
+                        Click="PrimaryActionButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
